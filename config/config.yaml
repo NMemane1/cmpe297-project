@@ -8,7 +8,7 @@ project:
 
 # LLM provider settings - set your API key in .env
 llm:
-  provider: "openai"  # openai, anthropic, or ollama
+  provider: "mock"  # mock (no API key needed), openai, anthropic, or ollama
   model: "gpt-4o-mini"
   temperature: 0.3
   max_tokens: 1024
