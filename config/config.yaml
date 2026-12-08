@@ -1,0 +1,63 @@
+# AgentRAG Configuration
+# Change these settings based on your environment
+
+project:
+  name: "AgentRAG"
+  version: "1.0.0"
+  description: "Multi-Agent RAG with Autonomous Evaluation"
+
+# LLM provider settings - set your API key in .env
+llm:
+  provider: "openai"  # openai, anthropic, or ollama
+  model: "gpt-4o-mini"
+  temperature: 0.3
+  max_tokens: 1024
+
+# Embedding model
+embeddings:
+  model: "all-MiniLM-L6-v2"
+  dimension: 384
+  batch_size: 32
+
+# Document processing
+chunking:
+  strategy: "recursive"  # recursive, semantic, fixed
+  chunk_size: 512
+  chunk_overlap: 50
+  min_chunk_size: 100
+
+# Vector store
+vector_store:
+  type: "chromadb"
+  collection_name: "agentrag_docs"
+  persist_directory: "./data/vectordb"
+  distance_metric: "cosine"
+
+# Retrieval
+retrieval:
+  top_k: 5
+  score_threshold: 0.3
+  rerank: true
+  rerank_top_k: 3
+
+# Agent settings
+agents:
+  router:
+    enabled: true
+    categories: ["factual", "analytical", "creative", "comparison"]
+  generator:
+    system_prompt: "You are a helpful assistant. Answer based on the provided context. If the context doesn't contain enough information, say so honestly."
+  evaluator:
+    metrics: ["faithfulness", "relevance", "coherence", "completeness"]
+    threshold: 0.7
+
+# Experiment tracking
+tracking:
+  output_dir: "./reports/experiments"
+  log_every_n: 1
+
+# Streamlit app
+app:
+  title: "AgentRAG - Intelligent Document Q&A"
+  port: 8501
+  theme: "dark"
