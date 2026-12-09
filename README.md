@@ -53,6 +53,10 @@ User Query
    Response + Scores
 ```
 
+## Live Demo
+
+🚀 **[Try AgentRAG Live](https://cmpe297-project-6tfbjfyfceitdoxnxz56xd.streamlit.app)**
+
 ## Features
 
 - **Multi-Agent Pipeline**: Four specialized agents with distinct roles
