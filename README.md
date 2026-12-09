@@ -212,11 +212,23 @@ The `notebooks/experiments.ipynb` notebook provides a complete walkthrough:
 5. Ablation study on retrieval parameters
 6. Performance summary and conclusions
 
+## Screenshots
+
+### Chat Interface
+![Chat Interface](docs/screenshots/chat_interface.png)
+
+### Evaluation Dashboard
+![Evaluation Dashboard](docs/screenshots/evaluation_dashboard.png)
+
+### System Architecture
+![Architecture](docs/screenshots/architecture.png)
+
+### Evaluation Scores
+![Evaluation Scores](docs/screenshots/chat_evaluation.png)
+
 ## Video Walkthrough
 
-📹 **Project Demo Video (15 min):** [Watch on YouTube](YOUR_YOUTUBE_LINK_HERE)
-
-> Replace `YOUR_YOUTUBE_LINK_HERE` with the actual YouTube/Google Drive link after recording.
+📹 **Project Demo Video:** [Watch on YouTube](https://youtu.be/x5Ej2lH8JnM?is=Fen8zJLBl9qX6VcG)
 
 ## Team Contributions
 
