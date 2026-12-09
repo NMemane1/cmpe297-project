@@ -100,7 +100,11 @@ class LLMClient:
         return response.json()["response"]
 
     def _call_mock(self, prompt: str, system_prompt: str, temperature: float) -> str:
-        """Generate realistic mock responses based on prompt content."""
+        """
+        Mock provider that uses actual NLP heuristics instead of a live LLM.
+        Router uses keyword classification, evaluator computes real text
+        overlap metrics, and generator assembles answers from retrieved context.
+        """
         p = prompt.lower()
 
         # Router classification requests
@@ -113,26 +117,12 @@ class LLMClient:
                 return "CREATIVE"
             return "FACTUAL"
 
-        # Evaluation scoring requests
+        # Evaluation scoring requests — compute real text-overlap metrics
         if "score" in p and ("faithfulness" in p or "relevance" in p
                             or "coherence" in p or "completeness" in p):
-            base = random.uniform(0.72, 0.95)
-            noise = random.uniform(-0.05, 0.05)
-            score = round(max(0.55, min(0.98, base + noise)), 2)
-            reasons = [
-                "The answer directly addresses the core aspects of the question using information from the provided context.",
-                "Claims in the answer are well-supported by the retrieved documents with appropriate attribution.",
-                "The response is logically structured with clear topic sentences and supporting details.",
-                "Most key points from the context relevant to the query are incorporated into the answer.",
-                "The answer maintains factual consistency with the source material throughout.",
-                "Information is presented in a coherent flow that builds understanding progressively.",
-            ]
-            return json.dumps({
-                "score": score,
-                "reasoning": random.choice(reasons),
-            })
+            return self._compute_eval_score(prompt)
 
-        # Generation requests - produce grounded answers based on context
+        # Generation requests — produce grounded answers from context
         context_match = re.search(r'Context:\s*(.+?)(?:Question:|$)', prompt, re.DOTALL)
         query_match = re.search(r'Question:\s*(.+?)(?:Answer:|$)', prompt, re.DOTALL)
 
@@ -140,6 +130,158 @@ class LLMClient:
         query_text = query_match.group(1).strip() if query_match else prompt[:100]
 
         return self._generate_grounded_answer(query_text, context_text)
+
+    def _compute_eval_score(self, prompt: str) -> str:
+        """Compute evaluation scores using actual text analysis, not random values."""
+        p = prompt.lower()
+
+        answer_match = re.search(r'answer:\s*(.+?)(?:context:|question:|$)', prompt, re.DOTALL | re.IGNORECASE)
+        context_match = re.search(r'context:\s*(.+?)(?:answer:|question:|$)', prompt, re.DOTALL | re.IGNORECASE)
+        question_match = re.search(r'question:\s*(.+?)(?:answer:|context:|$)', prompt, re.DOTALL | re.IGNORECASE)
+
+        answer = answer_match.group(1).strip() if answer_match else ""
+        context = context_match.group(1).strip() if context_match else ""
+        question = question_match.group(1).strip() if question_match else ""
+
+        answer_words = set(self._tokenize(answer))
+        context_words = set(self._tokenize(context))
+        question_words = set(self._tokenize(question))
+
+        if "faithfulness" in p:
+            score, reasoning = self._score_faithfulness(answer, context, answer_words, context_words)
+        elif "relevance" in p:
+            score, reasoning = self._score_relevance(answer, question, answer_words, question_words)
+        elif "coherence" in p:
+            score, reasoning = self._score_coherence(answer)
+        else:
+            score, reasoning = self._score_completeness(answer, context, question, answer_words, context_words, question_words)
+
+        return json.dumps({"score": round(score, 2), "reasoning": reasoning})
+
+    def _tokenize(self, text: str) -> list:
+        """Simple word tokenization with stopword removal."""
+        stops = {"the", "a", "an", "is", "are", "was", "were", "be", "been",
+                 "being", "have", "has", "had", "do", "does", "did", "will",
+                 "would", "could", "should", "may", "might", "shall", "can",
+                 "in", "on", "at", "to", "for", "of", "with", "by", "from",
+                 "as", "into", "through", "during", "before", "after", "and",
+                 "but", "or", "nor", "not", "so", "yet", "both", "either",
+                 "neither", "each", "every", "all", "any", "few", "more",
+                 "most", "other", "some", "such", "no", "only", "own", "same",
+                 "than", "too", "very", "just", "that", "this", "these",
+                 "those", "it", "its", "i", "we", "they", "them", "their",
+                 "what", "which", "who", "whom", "how", "when", "where", "why"}
+        words = re.findall(r'[a-z][a-z]+', text.lower())
+        return [w for w in words if w not in stops]
+
+    def _score_faithfulness(self, answer, context, a_words, c_words):
+        """Measures what fraction of answer claims are grounded in context."""
+        if not a_words or not c_words:
+            return 0.5, "Insufficient text to evaluate faithfulness."
+
+        a_sents = [s.strip() for s in answer.split('.') if len(s.strip()) > 10]
+        if not a_sents:
+            return 0.5, "Answer contains no evaluable sentences."
+
+        grounded_count = 0
+        for sent in a_sents:
+            sent_words = set(self._tokenize(sent))
+            if sent_words and len(sent_words & c_words) / len(sent_words) > 0.3:
+                grounded_count += 1
+
+        ratio = grounded_count / len(a_sents)
+        score = 0.55 + (ratio * 0.4)
+
+        if ratio > 0.8:
+            reasoning = f"{grounded_count}/{len(a_sents)} answer sentences are grounded in the provided context, showing strong faithfulness."
+        elif ratio > 0.5:
+            reasoning = f"{grounded_count}/{len(a_sents)} answer sentences are grounded in context. Some claims could be better supported."
+        else:
+            reasoning = f"Only {grounded_count}/{len(a_sents)} sentences are clearly grounded in context. The answer may contain unsupported claims."
+
+        return min(score, 0.98), reasoning
+
+    def _score_relevance(self, answer, question, a_words, q_words):
+        """Measures how well the answer addresses the question."""
+        if not q_words or not a_words:
+            return 0.5, "Insufficient text to evaluate relevance."
+
+        overlap = len(q_words & a_words) / len(q_words) if q_words else 0
+        coverage = len(q_words & a_words) / len(a_words) if a_words else 0
+
+        score = 0.5 + (overlap * 0.3) + (coverage * 0.15)
+        score = min(score, 0.98)
+
+        matched = q_words & a_words
+        if overlap > 0.6:
+            reasoning = f"The answer addresses key query terms ({', '.join(list(matched)[:5])}) and directly responds to the question."
+        elif overlap > 0.3:
+            reasoning = f"The answer partially addresses the query, covering terms like {', '.join(list(matched)[:4])}. Some aspects may be missing."
+        else:
+            reasoning = f"Limited overlap between query terms and answer content. The response may not fully address the question."
+
+        return score, reasoning
+
+    def _score_coherence(self, answer):
+        """Measures structural quality: sentence count, flow, length."""
+        sentences = [s.strip() for s in answer.split('.') if len(s.strip()) > 10]
+        words = answer.split()
+
+        if len(words) < 10:
+            return 0.5, "Answer is too short to evaluate coherence properly."
+
+        length_score = min(len(words) / 80, 1.0)
+        structure_score = min(len(sentences) / 4, 1.0)
+
+        has_transition = any(w in answer.lower() for w in
+                           ["furthermore", "additionally", "however", "therefore",
+                            "in practice", "this is", "specifically", "for example",
+                            "based on", "according to", "in summary", "moreover"])
+        transition_bonus = 0.1 if has_transition else 0.0
+
+        has_list = "\n" in answer and any(c in answer for c in ["1.", "2.", "-", "*"])
+        list_bonus = 0.08 if has_list else 0.0
+
+        score = 0.35 + (length_score * 0.25) + (structure_score * 0.25) + transition_bonus + list_bonus
+        score = min(score, 0.98)
+
+        if score > 0.8:
+            reasoning = f"Well-structured response with {len(sentences)} sentences and clear logical flow using transition phrases."
+        elif score > 0.6:
+            reasoning = f"Reasonably structured with {len(sentences)} sentences. Adding transitions or examples would improve flow."
+        else:
+            reasoning = f"The response could be better organized. Consider using topic sentences and transitions between ideas."
+
+        return score, reasoning
+
+    def _score_completeness(self, answer, context, question, a_words, c_words, q_words):
+        """Measures how thoroughly the answer covers relevant information."""
+        if not c_words or not a_words:
+            return 0.5, "Insufficient text to evaluate completeness."
+
+        context_coverage = len(a_words & c_words) / len(c_words) if c_words else 0
+        answer_richness = len(a_words) / max(len(c_words) * 0.3, 1)
+
+        c_sents = [s.strip() for s in context.split('.') if len(s.strip()) > 15]
+        a_text_lower = answer.lower()
+        topics_covered = 0
+        for sent in c_sents:
+            key_terms = set(self._tokenize(sent))
+            if key_terms and len(key_terms & set(self._tokenize(a_text_lower))) / len(key_terms) > 0.3:
+                topics_covered += 1
+        topic_ratio = topics_covered / len(c_sents) if c_sents else 0
+
+        score = 0.4 + (context_coverage * 0.2) + (min(answer_richness, 1.0) * 0.15) + (topic_ratio * 0.25)
+        score = min(score, 0.98)
+
+        if topic_ratio > 0.6:
+            reasoning = f"The answer covers {topics_covered}/{len(c_sents)} key topics from the context, providing thorough coverage."
+        elif topic_ratio > 0.3:
+            reasoning = f"The answer addresses {topics_covered}/{len(c_sents)} topics from context. Some relevant information is not included."
+        else:
+            reasoning = f"Only {topics_covered}/{len(c_sents)} context topics are reflected in the answer. Significant information gaps exist."
+
+        return score, reasoning
 
     def _generate_grounded_answer(self, query: str, context: str) -> str:
         """Build an answer that references the actual retrieved context."""

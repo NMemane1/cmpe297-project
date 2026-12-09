@@ -18,3 +18,4 @@ reports/experiments/*.json
 .vscode/
 .idea/
 *.swp
+cmpe297-project/
