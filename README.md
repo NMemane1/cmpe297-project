@@ -237,7 +237,9 @@ The `notebooks/experiments.ipynb` notebook provides a complete walkthrough:
 
 ## Video Walkthrough
 
-📹 **Project Demo Video:** [Watch on YouTube](https://youtu.be/x5Ej2lH8JnM?is=Fen8zJLBl9qX6VcG)
+📹 **Project Presentation:** [Watch on YouTube](https://youtu.be/x5Ej2lH8JnM?is=Fen8zJLBl9qX6VcG)
+
+🎬 **Live App Demo:** [Watch on Google Drive](https://drive.google.com/file/d/1lHKAQA50zv_iymLA9-BKym-DYck1iw9p/view?usp=sharing)
 
 ## Team Contributions
 
