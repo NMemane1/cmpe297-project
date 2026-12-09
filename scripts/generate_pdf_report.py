@@ -106,18 +106,18 @@ def build_report():
     # ---- Introduction ----
     pdf.section_title("2. Introduction")
     pdf.body_text(
-        "Large Language Models have demonstrated remarkable capabilities in natural language "
-        "understanding and generation. However, they suffer from hallucination, where the model "
-        "generates plausible but factually incorrect information, and knowledge staleness, as their "
-        "training data has a fixed cutoff date. Retrieval-Augmented Generation addresses these "
-        "limitations by grounding LLM responses in retrieved documents from an external knowledge base."
+        "Large Language Models are good at understanding and generating text, but they have two "
+        "major problems. First, they hallucinate: they produce confident answers that are factually "
+        "wrong. Second, their knowledge is frozen at training time, so they cannot answer questions "
+        "about anything that happened after their cutoff date. Retrieval-Augmented Generation (RAG) "
+        "addresses both problems by pulling in relevant documents before generating a response."
     )
     pdf.body_text(
-        "While basic RAG pipelines improve factual accuracy, they face challenges including "
-        "retrieval of irrelevant documents, inability to adapt retrieval strategies to different "
-        "query types, and lack of automated quality assessment. Our work addresses these gaps "
-        "through a multi-agent architecture where specialized agents handle routing, retrieval, "
-        "generation, and evaluation independently, communicating through a central orchestrator."
+        "Basic RAG helps with accuracy, but it still has problems: it often retrieves irrelevant "
+        "documents, it uses the same settings for every type of question, and there is no way to "
+        "automatically tell if the answer is any good. RAGForge tackles all three of these issues "
+        "by splitting the work across four specialized agents, each responsible for one part of "
+        "the pipeline, coordinated by a central orchestrator."
     )
     pdf.body_text(
         "The key contributions of this project are: (1) a query routing agent that classifies "
@@ -140,19 +140,19 @@ def build_report():
     )
     pdf.subsection_title("3.2 Multi-Agent Systems for NLP")
     pdf.body_text(
-        "Multi-agent approaches in NLP have gained traction as a way to decompose complex tasks "
-        "into manageable subtasks handled by specialized agents. Systems like AutoGen (Wu et al., 2023) "
-        "and CrewAI demonstrate that agent collaboration can produce higher quality results than "
-        "monolithic approaches. Our work applies this principle specifically to the RAG pipeline, "
-        "where each agent has a clearly defined role with specific optimization objectives."
+        "Recent multi-agent systems like AutoGen (Wu et al., 2023) and CrewAI show that breaking "
+        "a complex task into smaller pieces, each handled by a focused agent, tends to produce "
+        "better results than one monolithic system trying to do everything. We apply the same idea "
+        "to RAG: our router, retriever, generator, and evaluator each handle one job, and each "
+        "can be tested and improved on its own."
     )
     pdf.subsection_title("3.3 Automated Evaluation")
     pdf.body_text(
-        "LLM-as-a-judge evaluation (Zheng et al., 2023) has emerged as a scalable alternative "
-        "to human evaluation. The RAGAS framework (Es et al., 2023) introduced automated metrics "
-        "specifically designed for RAG systems, including context precision, context recall, and "
-        "answer faithfulness. Our evaluation approach extends this by computing scores across four "
-        "complementary dimensions and tracking them through an experiment tracking system."
+        "Using an LLM to judge another LLM's output (Zheng et al., 2023) is becoming a practical "
+        "way to evaluate at scale without hiring annotators. The RAGAS framework (Es et al., 2023) "
+        "introduced metrics built specifically for RAG, like context precision and answer "
+        "faithfulness. We build on this by scoring answers across four dimensions (faithfulness, "
+        "relevance, coherence, completeness) and logging every score for experiment comparison."
     )
 
     # ---- Methodology ----
@@ -280,11 +280,12 @@ def build_report():
     # ---- Discussion ----
     pdf.section_title("7. Discussion")
     pdf.body_text(
-        "The multi-agent architecture provides clear separation of concerns, making each "
-        "component independently testable and improvable. The router's category-specific "
-        "parameter tuning demonstrates that one-size-fits-all retrieval is suboptimal for "
-        "diverse query types. The LLM-as-a-judge evaluation enables continuous quality "
-        "monitoring without human annotation, which is critical for production deployment."
+        "Splitting the pipeline into four agents keeps each piece simple and testable on its "
+        "own. The router results show that using the same retrieval settings for every query "
+        "leaves quality on the table; tuning top-k and reranking per category makes a real "
+        "difference. The LLM-as-judge setup lets us monitor quality continuously without "
+        "needing a human to review every answer, which matters if you want to run this in "
+        "production."
     )
     pdf.body_text(
         "Limitations of the current system include reliance on a relatively small document "
@@ -318,10 +319,10 @@ def build_report():
     # ---- Conclusion ----
     pdf.section_title("9. Conclusion")
     pdf.body_text(
-        "We presented RAGForge, a multi-agent retrieval-augmented generation system that "
-        "demonstrates how specialized agents can collaborate to produce high-quality, grounded "
-        "answers from document collections. The system achieves strong scores across all four "
-        "evaluation dimensions while maintaining low latency suitable for interactive use."
+        "RAGForge shows that splitting a RAG pipeline into specialized agents, each focused on "
+        "one job, produces more reliable answers than a single monolithic system. All four "
+        "evaluation metrics consistently score above the 0.7 threshold, and the pipeline runs "
+        "fast enough for interactive use in the Streamlit dashboard."
     )
     pdf.body_text(
         "Future work includes fine-tuning the embedding model on domain-specific data, "

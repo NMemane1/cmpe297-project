@@ -103,16 +103,16 @@ def create_presentation():
                    Inches(0.5), Inches(0.3), Inches(12), Inches(0.8), font_size=36)
 
     add_bullet_text(slide, [
-        "LLMs hallucinate when asked about domain-specific or recent information",
-        "Standard RAG pipelines lack quality assurance on generated answers",
-        "Single-stage retrieval misses nuance across different query types",
-        "No automated way to evaluate answer quality without human labels",
+        "LLMs make things up when asked about domain-specific or recent topics",
+        "Standard RAG pipelines have no way to check if an answer is actually good",
+        "One retrieval strategy doesn't work well for all types of questions",
+        "Evaluating answer quality usually requires expensive human review",
         "",
-        "Our Solution: RAGForge",
-        "  Multi-agent pipeline that routes, retrieves, generates, and evaluates",
-        "  Autonomous quality scoring using LLM-as-a-judge approach",
-        "  Adapts retrieval strategy to query type for better precision",
-        "  Full experiment tracking and evaluation dashboards",
+        "What RAGForge Does",
+        "  Routes queries to the right retrieval settings automatically",
+        "  Scores every answer on 4 quality metrics (no human labels needed)",
+        "  Adapts how many chunks to retrieve based on question type",
+        "  Tracks all runs with dashboards for comparing experiments",
     ], Inches(0.5), Inches(1.3), Inches(12), Inches(5.5), font_size=20)
 
     # ── Slide 3: Architecture ────────────────────────────────────────
@@ -305,20 +305,43 @@ def create_presentation():
     add_title_text(slide, "Live Demo: Streamlit Dashboard",
                    Inches(0.5), Inches(0.3), Inches(12), Inches(0.8), font_size=36)
 
-    add_bullet_text(slide, [
-        "Chat Interface: upload documents and ask questions",
-        "Real-time evaluation scores displayed with each answer",
-        "Evaluation Dashboard: radar charts, trends, heatmaps, latency",
-        "Experiment History: compare across runs",
-        "Architecture Diagram: system documentation built in",
-        "",
-        "To run locally:",
-        "  pip install -r requirements.txt",
-        "  python -m src.pipeline.train",
-        "  streamlit run app/streamlit_app.py",
-        "",
-        "Docker: cd docker && docker-compose up --build",
-    ], Inches(0.5), Inches(1.2), Inches(12), Inches(5.5), font_size=18)
+    ss_dir = Path("./docs/screenshots")
+
+    # Chat interface screenshot (left)
+    img_path = ss_dir / "chat_interface.png"
+    if img_path.exists():
+        slide.shapes.add_picture(str(img_path), Inches(0.3), Inches(1.2),
+                                width=Inches(6.2))
+
+    # Evaluation dashboard screenshot (right)
+    img_path = ss_dir / "evaluation_dashboard.png"
+    if img_path.exists():
+        slide.shapes.add_picture(str(img_path), Inches(6.8), Inches(1.2),
+                                width=Inches(6.2))
+
+    add_body_text(slide, (
+        "Live at: cmpe297-project-6tfbjfyfceitdoxnxz56xd.streamlit.app  |  "
+        "Local: streamlit run app/streamlit_app.py"
+    ), Inches(0.5), Inches(6.5), Inches(12), Inches(0.6), font_size=16, color=GREEN_COLOR)
+
+    # ── Slide 10b: More Screenshots ─────────────────────────────────
+    slide = prs.slides.add_slide(prs.slide_layouts[6])
+    set_slide_bg(slide)
+
+    add_title_text(slide, "App Features: Experiments & Architecture",
+                   Inches(0.5), Inches(0.3), Inches(12), Inches(0.8), font_size=36)
+
+    # Experiments screenshot (left)
+    img_path = ss_dir / "experiments.png"
+    if img_path.exists():
+        slide.shapes.add_picture(str(img_path), Inches(0.3), Inches(1.2),
+                                width=Inches(6.2))
+
+    # Architecture screenshot (right)
+    img_path = ss_dir / "architecture.png"
+    if img_path.exists():
+        slide.shapes.add_picture(str(img_path), Inches(6.8), Inches(1.2),
+                                width=Inches(6.2))
 
     # ── Slide 11: Tech Stack & MLOps ─────────────────────────────────
     slide = prs.slides.add_slide(prs.slide_layouts[6])
