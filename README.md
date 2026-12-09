@@ -226,6 +226,9 @@ The `notebooks/experiments.ipynb` notebook provides a complete walkthrough:
 ### Evaluation Scores
 ![Evaluation Scores](docs/screenshots/chat_evaluation.png)
 
+### Ingestion Pipeline
+![Ingestion Pipeline](docs/screenshots/ingestion_pipeline.png)
+
 ## Video Walkthrough
 
 📹 **Project Demo Video:** [Watch on YouTube](https://youtu.be/x5Ej2lH8JnM?is=Fen8zJLBl9qX6VcG)
