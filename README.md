@@ -210,7 +210,9 @@ The `notebooks/experiments.ipynb` notebook provides a complete walkthrough:
 
 ## Video Walkthrough
 
-[Video Link](TODO)
+📹 **Project Demo Video (15 min):** [Watch on YouTube](YOUR_YOUTUBE_LINK_HERE)
+
+> Replace `YOUR_YOUTUBE_LINK_HERE` with the actual YouTube/Google Drive link after recording.
 
 ## Team Contributions
 
