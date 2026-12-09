@@ -10,7 +10,6 @@ anthropic>=0.18.0
 # Embeddings and vector store
 sentence-transformers>=2.2.0
 chromadb>=0.4.22
-torch>=2.0.0
 
 # Document processing
 pypdf>=3.17.0
