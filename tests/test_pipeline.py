@@ -1,5 +1,5 @@
 """
-Unit tests for the AgentRAG pipeline components.
+Unit tests for the RAGForge pipeline components.
 Run with: python -m pytest tests/ -v
 """
 

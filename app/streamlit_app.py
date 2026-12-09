@@ -1,5 +1,5 @@
 """
-Streamlit web app for the AgentRAG demo.
+Streamlit web app for the RAGForge demo.
 Provides document upload, Q&A chat, and evaluation dashboards.
 """
 
@@ -33,7 +33,7 @@ from src.evaluation.metrics import compute_all_metrics
 
 # ── Page config ──────────────────────────────────────────────────────────
 st.set_page_config(
-    page_title="AgentRAG - Intelligent Document Q&A",
+    page_title="RAGForge - Intelligent Document Q&A",
     page_icon="🔍",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -93,7 +93,7 @@ def build_agents(config):
 def render_sidebar():
     config = load_config()
 
-    st.sidebar.title("AgentRAG")
+    st.sidebar.title("RAGForge")
     st.sidebar.caption("Multi-Agent RAG with Auto-Evaluation")
     st.sidebar.divider()
 

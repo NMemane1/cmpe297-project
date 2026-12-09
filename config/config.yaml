@@ -1,8 +1,8 @@
-# AgentRAG Configuration
+# RAGForge Configuration
 # Change these settings based on your environment
 
 project:
-  name: "AgentRAG"
+  name: "RAGForge"
   version: "1.0.0"
   description: "Multi-Agent RAG with Autonomous Evaluation"
 
@@ -58,6 +58,6 @@ tracking:
 
 # Streamlit app
 app:
-  title: "AgentRAG - Intelligent Document Q&A"
+  title: "RAGForge - Intelligent Document Q&A"
   port: 8501
   theme: "dark"

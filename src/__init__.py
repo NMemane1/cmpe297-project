@@ -1,1 +1,1 @@
-"""AgentRAG: Multi-Agent RAG with Autonomous Evaluation."""
+"""RAGForge: Multi-Agent RAG with Autonomous Evaluation."""

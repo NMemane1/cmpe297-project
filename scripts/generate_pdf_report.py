@@ -13,7 +13,7 @@ class ReportPDF(FPDF):
     def header(self):
         self.set_font("Helvetica", "B", 10)
         self.set_text_color(100, 100, 100)
-        self.cell(0, 8, "AgentRAG: Multi-Agent RAG with Autonomous Evaluation", align="C")
+        self.cell(0, 8, "RAGForge: Multi-Agent RAG with Autonomous Evaluation", align="C")
         self.ln(10)
 
     def footer(self):
@@ -65,7 +65,7 @@ def build_report():
     pdf.ln(40)
     pdf.set_font("Helvetica", "B", 24)
     pdf.set_text_color(30, 30, 100)
-    pdf.cell(0, 15, "AgentRAG", align="C")
+    pdf.cell(0, 15, "RAGForge", align="C")
     pdf.ln(12)
     pdf.set_font("Helvetica", "", 16)
     pdf.set_text_color(60, 60, 60)
@@ -90,7 +90,7 @@ def build_report():
     pdf.add_page()
     pdf.section_title("1. Abstract")
     pdf.body_text(
-        "AgentRAG is a multi-agent Retrieval-Augmented Generation system that combines intelligent "
+        "RAGForge is a multi-agent Retrieval-Augmented Generation system that combines intelligent "
         "query routing, context-aware retrieval with cross-encoder reranking, grounded answer "
         "generation, and autonomous quality evaluation using an LLM-as-a-judge approach. The system "
         "employs four specialized agents: a Router Agent that classifies queries into categories "
@@ -159,7 +159,7 @@ def build_report():
     pdf.section_title("4. Methodology")
     pdf.subsection_title("4.1 System Architecture")
     pdf.body_text(
-        "AgentRAG follows a pipeline architecture with four sequential stages, each handled by "
+        "RAGForge follows a pipeline architecture with four sequential stages, each handled by "
         "a specialized agent. The AgentOrchestrator coordinates the flow: incoming queries are "
         "first classified by the Router Agent, then processed by the Retriever, passed to the "
         "Generator Agent for answer synthesis, and finally scored by the Evaluator Agent."
@@ -215,7 +215,7 @@ def build_report():
     # ---- Experimental Setup ----
     pdf.section_title("5. Experimental Setup")
     pdf.body_text(
-        "We evaluate AgentRAG on a document corpus of 6 markdown documents covering topics in "
+        "We evaluate RAGForge on a document corpus of 6 markdown documents covering topics in "
         "RAG systems, LLM agents, MLOps practices, vector databases, prompt engineering, and "
         "evaluation methods. The corpus totals approximately 18,000 characters. Documents are "
         "chunked with a target size of 512 characters and 50-character overlap."
@@ -318,7 +318,7 @@ def build_report():
     # ---- Conclusion ----
     pdf.section_title("9. Conclusion")
     pdf.body_text(
-        "We presented AgentRAG, a multi-agent retrieval-augmented generation system that "
+        "We presented RAGForge, a multi-agent retrieval-augmented generation system that "
         "demonstrates how specialized agents can collaborate to produce high-quality, grounded "
         "answers from document collections. The system achieves strong scores across all four "
         "evaluation dimensions while maintaining low latency suitable for interactive use."
@@ -363,7 +363,7 @@ def build_report():
         pdf.multi_cell(0, 5, ref)
         pdf.ln(1.5)
 
-    out_path = os.path.join(os.path.dirname(__file__), "..", "reports", "AgentRAG_Report.pdf")
+    out_path = os.path.join(os.path.dirname(__file__), "..", "reports", "RAGForge_Report.pdf")
     pdf.output(out_path)
     print(f"Report saved to {out_path}")
     return out_path

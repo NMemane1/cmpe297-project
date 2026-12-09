@@ -1,4 +1,4 @@
-# AgentRAG: Multi-Agent RAG with Autonomous Evaluation
+# RAGForge: Multi-Agent RAG with Autonomous Evaluation
 
 **CMPE-297 Special Topics in Data Mining — Fall 2026**  
 **San Jose State University**
@@ -16,7 +16,7 @@
 
 ## Abstract
 
-AgentRAG is a multi-agent Retrieval-Augmented Generation system that combines intelligent query routing, context-aware retrieval, grounded answer generation, and autonomous quality evaluation. The system uses four specialized agents working in a pipeline: a Router Agent that classifies queries to optimize retrieval, a Retriever that combines vector similarity search with cross-encoder reranking, a Generator Agent that produces answers grounded in retrieved context, and an Evaluator Agent that scores answer quality across four dimensions using an LLM-as-a-judge approach. The system is evaluated on faithfulness, relevance, coherence, and completeness metrics without requiring human-labeled data.
+RAGForge is a multi-agent Retrieval-Augmented Generation system that combines intelligent query routing, context-aware retrieval, grounded answer generation, and autonomous quality evaluation. The system uses four specialized agents working in a pipeline: a Router Agent that classifies queries to optimize retrieval, a Retriever that combines vector similarity search with cross-encoder reranking, a Generator Agent that produces answers grounded in retrieved context, and an Evaluator Agent that scores answer quality across four dimensions using an LLM-as-a-judge approach. The system is evaluated on faithfulness, relevance, coherence, and completeness metrics without requiring human-labeled data.
 
 ## Architecture
 
@@ -55,7 +55,7 @@ User Query
 
 ## Live Demo
 
-🚀 **[Try AgentRAG Live](https://cmpe297-project-6tfbjfyfceitdoxnxz56xd.streamlit.app)**
+🚀 **[Try RAGForge Live](https://cmpe297-project-6tfbjfyfceitdoxnxz56xd.streamlit.app)**
 
 ## Features
 

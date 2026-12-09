@@ -80,7 +80,7 @@ def create_presentation():
     slide = prs.slides.add_slide(prs.slide_layouts[6])
     set_slide_bg(slide)
 
-    add_title_text(slide, "AgentRAG", Inches(1), Inches(1.5),
+    add_title_text(slide, "RAGForge", Inches(1), Inches(1.5),
                    Inches(11), Inches(1.2), font_size=54, color=ACCENT_COLOR)
     add_title_text(slide, "Multi-Agent RAG with Autonomous Evaluation",
                    Inches(1), Inches(2.7), Inches(11), Inches(0.8),
@@ -108,7 +108,7 @@ def create_presentation():
         "Single-stage retrieval misses nuance across different query types",
         "No automated way to evaluate answer quality without human labels",
         "",
-        "Our Solution: AgentRAG",
+        "Our Solution: RAGForge",
         "  Multi-agent pipeline that routes, retrieves, generates, and evaluates",
         "  Autonomous quality scoring using LLM-as-a-judge approach",
         "  Adapts retrieval strategy to query type for better precision",
@@ -439,7 +439,7 @@ def create_presentation():
                   Inches(12), Inches(0.8), font_size=28, color=ACCENT_COLOR)
 
     # Save
-    output_path = "./reports/AgentRAG_Presentation.pptx"
+    output_path = "./reports/RAGForge_Presentation.pptx"
     prs.save(output_path)
     print(f"Presentation saved to: {output_path}")
     return output_path
