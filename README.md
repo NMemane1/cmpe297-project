@@ -223,6 +223,12 @@ The `notebooks/experiments.ipynb` notebook provides a complete walkthrough:
 ### System Architecture
 ![Architecture](docs/screenshots/architecture.png)
 
+### Data Flow
+![Data Flow](docs/screenshots/data_flow.png)
+
+### Experiment History
+![Experiments](docs/screenshots/experiments.png)
+
 ### Evaluation Scores
 ![Evaluation Scores](docs/screenshots/chat_evaluation.png)
 
